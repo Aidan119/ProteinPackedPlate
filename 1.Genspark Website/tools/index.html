@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nutrition Tools - ProteinPackedPlate</title>
+    <meta name="description" content="Powerful AI-driven nutrition tools including meal planners, protein calculators, grocery list generators, and meal prep schedulers to optimize your fitness journey.">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="AI Nutrition Tools - ProteinPackedPlate">
+    <meta property="og:description" content="Powerful AI-driven nutrition tools to optimize your fitness journey">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://proteinpackedplate.com/tools/">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for nutrition charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            red: '#E63946',
+                            blue: '#1D3557',
+                            gray: {
+                                50: '#F8FAFC',
+                                100: '#F1F5F9',
+                                200: '#E2E8F0',
+                                300: '#CBD5E1',
+                                400: '#94A3B8',
+                                500: '#64748B',
+                                600: '#475569',
+                                700: '#334155',
+                                800: '#1E293B',
+                                900: '#0F172A'
+                            }
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                        'medium': '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03)',
+                        'strong': '0 25px 50px -12px rgba(0, 0, 0, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "AI Nutrition Tools",
+        "url": "https://proteinpackedplate.com/tools/",
+        "description": "AI-powered nutrition tools including meal planners, protein calculators, and grocery list generators",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "ProteinPackedPlate",
+            "url": "https://proteinpackedplate.com"
+        }
+    }
+    </script>
+</head>
+<body class="bg-white font-sans antialiased">
+    
+    <!-- Sticky Header -->
+    <header id="header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-primary-gray-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-red to-primary-blue rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                            <i class="fas fa-dumbbell text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl lg:text-2xl font-bold text-primary-gray-900">ProteinPackedPlate</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="/recipes/" class="text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Recipes</a>
+                    <a href="/meal-prep/" class="text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Meal Prep</a>
+                    <a href="/tools/" class="text-primary-blue font-semibold border-b-2 border-primary-blue">Tools</a>
+                    <a href="/guides/" class="text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Blog</a>
+                </nav>
+                
+                <!-- CTA Button & Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="openMealPlanner()" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-primary-red text-white font-semibold rounded-full hover:bg-red-700 transition-colors duration-200 shadow-soft">
+                        Plan My Meals
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-primary-gray-600 hover:text-primary-blue">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-primary-gray-200">
+            <div class="px-4 py-4 space-y-4">
+                <a href="/recipes/" class="block text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Recipes</a>
+                <a href="/meal-prep/" class="block text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Meal Prep</a>
+                <a href="/tools/" class="block text-primary-blue font-semibold">Tools</a>
+                <a href="/guides/" class="block text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Blog</a>
+                <button onclick="openMealPlanner()" class="w-full mt-4 px-6 py-2.5 bg-primary-red text-white font-semibold rounded-full hover:bg-red-700 transition-colors duration-200">
+                    Plan My Meals
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="bg-gradient-to-br from-primary-gray-50 via-white to-primary-gray-50 py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-gray-900 mb-6">
+                        AI-Powered
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-red to-primary-blue">Nutrition Tools</span>
+                    </h1>
+                    
+                    <p class="text-xl lg:text-2xl text-primary-gray-600 mb-12 max-w-3xl mx-auto">
+                        Transform your fitness journey with intelligent meal planning, protein calculations, and automated grocery lists.
+                    </p>
+                    
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                        <div class="bg-white rounded-2xl p-6 shadow-soft border border-primary-gray-200">
+                            <div class="text-3xl font-bold text-primary-red mb-2">50,000+</div>
+                            <div class="text-primary-gray-600">Users Served</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-soft border border-primary-gray-200">
+                            <div class="text-3xl font-bold text-primary-blue mb-2">1M+</div>
+                            <div class="text-primary-gray-600">Meal Plans Generated</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-soft border border-primary-gray-200">
+                            <div class="text-3xl font-bold text-green-600 mb-2">95%</div>
+                            <div class="text-primary-gray-600">User Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Grid -->
+        <section class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                    
+                    <!-- AI Meal Planner -->
+                    <div class="tool-card group cursor-pointer" onclick="openMealPlanner()">
+                        <div class="bg-white rounded-3xl p-8 border border-primary-gray-200 hover:border-primary-red hover:shadow-strong transition-all duration-500 group-hover:-translate-y-2">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-primary-red to-red-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm text-primary-gray-500 uppercase tracking-wider">Most Popular</div>
+                                    <div class="text-primary-red font-semibold">★★★★★</div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-2xl font-bold text-primary-gray-900 mb-4">AI Meal Planner</h3>
+                            <p class="text-primary-gray-600 mb-6 text-lg leading-relaxed">
+                                Get personalized weekly meal plans tailored to your budget, protein goals, dietary restrictions, and time constraints. Our AI analyzes thousands of recipes to create the perfect plan for you.
+                            </p>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Personalized nutrition targets</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Budget-optimized meal selection</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Dietary restriction compliance</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Downloadable PDF plans</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-red font-semibold text-lg group-hover:scale-105 transition-transform duration-200">
+                                    Try for Free <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-200"></i>
+                                </span>
+                                <div class="text-xs text-primary-gray-500 bg-primary-gray-100 px-3 py-1 rounded-full">
+                                    2-3 min setup
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Protein Calculator -->
+                    <div class="tool-card group cursor-pointer" onclick="openProteinCalculator()">
+                        <div class="bg-white rounded-3xl p-8 border border-primary-gray-200 hover:border-primary-blue hover:shadow-strong transition-all duration-500 group-hover:-translate-y-2">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-primary-blue to-blue-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-dumbbell text-white text-2xl"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm text-primary-gray-500 uppercase tracking-wider">Essential</div>
+                                    <div class="text-primary-blue font-semibold">★★★★★</div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-2xl font-bold text-primary-gray-900 mb-4">Protein Calculator</h3>
+                            <p class="text-primary-gray-600 mb-6 text-lg leading-relaxed">
+                                Calculate your optimal daily protein intake based on your weight, activity level, and fitness goals. Get personalized recommendations backed by sports nutrition science.
+                            </p>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Science-based calculations</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Activity level adjustments</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Goal-specific recommendations</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Save personal benchmarks</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-blue font-semibold text-lg group-hover:scale-105 transition-transform duration-200">
+                                    Calculate Now <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-200"></i>
+                                </span>
+                                <div class="text-xs text-primary-gray-500 bg-primary-gray-100 px-3 py-1 rounded-full">
+                                    30 seconds
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Grocery List Generator -->
+                    <div class="tool-card group cursor-pointer" onclick="openGroceryGenerator()">
+                        <div class="bg-white rounded-3xl p-8 border border-primary-gray-200 hover:border-green-500 hover:shadow-strong transition-all duration-500 group-hover:-translate-y-2">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-shopping-cart text-white text-2xl"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm text-primary-gray-500 uppercase tracking-wider">Time Saver</div>
+                                    <div class="text-green-600 font-semibold">★★★★★</div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-2xl font-bold text-primary-gray-900 mb-4">Grocery Generator</h3>
+                            <p class="text-primary-gray-600 mb-6 text-lg leading-relaxed">
+                                Transform your meal plans into organized shopping lists with price estimates. Export to CSV or integrate with popular grocery delivery services.
+                            </p>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Organized by store sections</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Price estimation tools</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>CSV export functionality</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Instacart integration ready</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-green-600 font-semibold text-lg group-hover:scale-105 transition-transform duration-200">
+                                    Generate List <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-200"></i>
+                                </span>
+                                <div class="text-xs text-primary-gray-500 bg-primary-gray-100 px-3 py-1 rounded-full">
+                                    1-2 minutes
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Meal Prep Scheduler -->
+                    <div class="tool-card group cursor-pointer" onclick="openMealPrepScheduler()">
+                        <div class="bg-white rounded-3xl p-8 border border-primary-gray-200 hover:border-purple-500 hover:shadow-strong transition-all duration-500 group-hover:-translate-y-2">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-clock text-white text-2xl"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm text-primary-gray-500 uppercase tracking-wider">Pro Tool</div>
+                                    <div class="text-purple-600 font-semibold">★★★★★</div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-2xl font-bold text-primary-gray-900 mb-4">Meal Prep Scheduler</h3>
+                            <p class="text-primary-gray-600 mb-6 text-lg leading-relaxed">
+                                Optimize your meal prep workflow with intelligent scheduling. Get step-by-step timelines that maximize efficiency and food freshness.
+                            </p>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Time-optimized schedules</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Batch cooking strategies</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Storage recommendations</span>
+                                </div>
+                                <div class="flex items-center text-sm text-primary-gray-700">
+                                    <i class="fas fa-check text-green-600 mr-3"></i>
+                                    <span>Freshness tracking</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-purple-600 font-semibold text-lg group-hover:scale-105 transition-transform duration-200">
+                                    Schedule Prep <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-200"></i>
+                                </span>
+                                <div class="text-xs text-primary-gray-500 bg-primary-gray-100 px-3 py-1 rounded-full">
+                                    1 minute
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Comparison -->
+        <section class="py-16 lg:py-24 bg-primary-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-primary-gray-900 mb-4">
+                        Why Choose Our AI Tools?
+                    </h2>
+                    <p class="text-xl text-primary-gray-600 max-w-2xl mx-auto">
+                        Compare our intelligent features with traditional nutrition approaches
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-3xl overflow-hidden shadow-medium">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-primary-gray-900 text-white">
+                                <tr>
+                                    <th class="px-6 py-4 text-left font-semibold">Feature</th>
+                                    <th class="px-6 py-4 text-center font-semibold">Traditional Apps</th>
+                                    <th class="px-6 py-4 text-center font-semibold text-primary-red">ProteinPackedPlate</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-primary-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-primary-gray-900">Personalized Meal Plans</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-check text-green-600"></i>
+                                    </td>
+                                </tr>
+                                <tr class="bg-primary-gray-50">
+                                    <td class="px-6 py-4 font-medium text-primary-gray-900">Budget Optimization</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-check text-green-600"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-primary-gray-900">Smart Grocery Lists</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-minus text-yellow-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-check text-green-600"></i>
+                                    </td>
+                                </tr>
+                                <tr class="bg-primary-gray-50">
+                                    <td class="px-6 py-4 font-medium text-primary-gray-900">Meal Prep Scheduling</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-check text-green-600"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-primary-gray-900">Science-Based Calculations</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-minus text-yellow-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-check text-green-600"></i>
+                                    </td>
+                                </tr>
+                                <tr class="bg-primary-gray-50">
+                                    <td class="px-6 py-4 font-medium text-primary-gray-900">Export Capabilities</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <i class="fas fa-check text-green-600"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 lg:py-24 bg-primary-blue">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-strong">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-primary-gray-900 mb-4">
+                        Ready to Transform Your Nutrition?
+                    </h2>
+                    <p class="text-xl text-primary-gray-600 mb-8 max-w-2xl mx-auto">
+                        Join thousands of users who've achieved their fitness goals with our AI-powered tools. Start your journey today.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="openMealPlanner()" class="px-8 py-4 bg-primary-red text-white text-lg font-semibold rounded-xl hover:bg-red-700 transform hover:scale-105 transition-all duration-200 shadow-medium">
+                            <i class="fas fa-magic mr-3"></i>
+                            Start with Meal Planner
+                        </button>
+                        <button onclick="openProteinCalculator()" class="px-8 py-4 bg-primary-blue text-white text-lg font-semibold rounded-xl hover:bg-blue-700 transform hover:scale-105 transition-all duration-200 shadow-medium">
+                            <i class="fas fa-calculator mr-3"></i>
+                            Calculate Protein Needs
+                        </button>
+                    </div>
+                    
+                    <p class="text-sm text-primary-gray-500 mt-6">
+                        All tools are free to use. No account required to get started.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-red to-primary-blue rounded-xl flex items-center justify-center">
+                            <i class="fas fa-dumbbell text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">ProteinPackedPlate</span>
+                    </div>
+                    <p class="text-primary-gray-300 mb-6 max-w-md">
+                        Transform your nutrition with AI-powered meal planning, protein calculations, and high-protein recipes tailored to your fitness goals.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-red transition-colors duration-200">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-red transition-colors duration-200">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-red transition-colors duration-200">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/recipes/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Recipes</a></li>
+                        <li><a href="/meal-prep/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Meal Prep</a></li>
+                        <li><a href="/tools/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">AI Tools</a></li>
+                        <li><a href="/guides/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Guides</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/contact/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Contact</a></li>
+                        <li><a href="/faq/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">FAQ</a></li>
+                        <li><a href="/privacy/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Privacy Policy</a></li>
+                        <li><a href="/terms/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-primary-gray-800 mt-12 pt-8 text-center">
+                <p class="text-primary-gray-300">
+                    © 2024 ProteinPackedPlate. All rights reserved. Made with ❤️ for fitness enthusiasts.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

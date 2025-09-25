@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Protein Nutrition Guides - ProteinPackedPlate</title>
+    <meta name="description" content="Expert nutrition guides covering high-protein meals, meal prep strategies, budget-friendly protein sources, and fitness nutrition tips for optimal results.">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="High-Protein Nutrition Guides - ProteinPackedPlate">
+    <meta property="og:description" content="Expert nutrition guides covering high-protein meals, meal prep strategies, and fitness nutrition tips">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://proteinpackedplate.com/guides/">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://proteinpackedplate.com/guides/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            red: '#E63946',
+                            blue: '#1D3557',
+                            gray: {
+                                50: '#F8FAFC',
+                                100: '#F1F5F9',
+                                200: '#E2E8F0',
+                                300: '#CBD5E1',
+                                400: '#94A3B8',
+                                500: '#64748B',
+                                600: '#475569',
+                                700: '#334155',
+                                800: '#1E293B',
+                                900: '#0F172A'
+                            }
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "ProteinPackedPlate Nutrition Guides",
+        "url": "https://proteinpackedplate.com/guides/",
+        "description": "Expert nutrition guides and articles about high-protein meals, meal prep, and fitness nutrition",
+        "publisher": {
+            "@type": "Organization",
+            "name": "ProteinPackedPlate",
+            "url": "https://proteinpackedplate.com"
+        }
+    }
+    </script>
+</head>
+<body class="bg-white font-sans antialiased">
+    
+    <!-- Sticky Header -->
+    <header id="header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-primary-gray-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-red to-primary-blue rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                            <i class="fas fa-dumbbell text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl lg:text-2xl font-bold text-primary-gray-900">ProteinPackedPlate</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="/recipes/" class="text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Recipes</a>
+                    <a href="/meal-prep/" class="text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Meal Prep</a>
+                    <a href="/tools/" class="text-primary-gray-600 hover:text-primary-blue font-medium transition-colors duration-200">Tools</a>
+                    <a href="/guides/" class="text-primary-blue font-semibold border-b-2 border-primary-blue">Blog</a>
+                </nav>
+                
+                <!-- CTA Button & Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="openMealPlanner()" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-primary-red text-white font-semibold rounded-full hover:bg-red-700 transition-colors duration-200 shadow-soft">
+                        Plan My Meals
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-primary-gray-600 hover:text-primary-blue">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="bg-gradient-to-br from-primary-gray-50 via-white to-primary-gray-50 py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-gray-900 mb-6">
+                        Nutrition
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-red to-primary-blue">Guides & Tips</span>
+                    </h1>
+                    
+                    <p class="text-xl lg:text-2xl text-primary-gray-600 mb-8 max-w-3xl mx-auto">
+                        Expert-backed guides to help you master high-protein nutrition, meal prep, and achieve your fitness goals.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="max-w-xl mx-auto mb-8">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-search text-primary-gray-400"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                placeholder="Search guides..." 
+                                class="w-full pl-12 pr-4 py-3 border border-primary-gray-200 rounded-xl bg-white shadow-soft focus:ring-2 focus:ring-primary-red focus:border-transparent transition-all duration-200"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Category Filters -->
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button class="px-4 py-2 bg-primary-red text-white rounded-full hover:bg-red-700 transition-colors duration-200">
+                            All Guides
+                        </button>
+                        <button class="px-4 py-2 bg-white text-primary-gray-700 border border-primary-gray-200 rounded-full hover:border-primary-red hover:text-primary-red transition-colors duration-200">
+                            High-Protein Meals
+                        </button>
+                        <button class="px-4 py-2 bg-white text-primary-gray-700 border border-primary-gray-200 rounded-full hover:border-primary-red hover:text-primary-red transition-colors duration-200">
+                            Meal Prep
+                        </button>
+                        <button class="px-4 py-2 bg-white text-primary-gray-700 border border-primary-gray-200 rounded-full hover:border-primary-red hover:text-primary-red transition-colors duration-200">
+                            Budget Tips
+                        </button>
+                        <button class="px-4 py-2 bg-white text-primary-gray-700 border border-primary-gray-200 rounded-full hover:border-primary-red hover:text-primary-red transition-colors duration-200">
+                            Nutrition Science
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Guides -->
+        <section class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-primary-gray-900 mb-4">
+                        Featured Guides
+                    </h2>
+                    <p class="text-xl text-primary-gray-600 max-w-2xl mx-auto">
+                        Our most popular and comprehensive nutrition guides
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Featured Guide 1 -->
+                    <article class="lg:col-span-2 bg-white rounded-2xl overflow-hidden shadow-medium border border-primary-gray-200 hover:shadow-strong transition-shadow duration-300">
+                        <div class="h-64 lg:h-80 bg-gradient-to-br from-primary-red to-red-600 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <i class="fas fa-utensils text-6xl mb-4"></i>
+                                <div class="text-sm uppercase tracking-wider">Featured Guide</div>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 mb-4">
+                                <span class="inline-block px-3 py-1 bg-primary-red/10 text-primary-red text-sm font-medium rounded-full">High-Protein Meals</span>
+                                <span class="text-sm text-primary-gray-500">15 min read</span>
+                            </div>
+                            <h3 class="text-2xl lg:text-3xl font-bold text-primary-gray-900 mb-4">
+                                <a href="/guides/easy-high-protein-meals/" class="hover:text-primary-red transition-colors duration-200">
+                                    The Complete Guide to Easy High-Protein Meals
+                                </a>
+                            </h3>
+                            <p class="text-lg text-primary-gray-600 mb-6 leading-relaxed">
+                                Discover 25+ quick and delicious high-protein meals that take less than 30 minutes to prepare. Perfect for busy professionals and fitness enthusiasts looking to optimize their nutrition without spending hours in the kitchen.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <a href="/guides/easy-high-protein-meals/" class="inline-flex items-center text-primary-red font-semibold hover:text-red-700 transition-colors duration-200">
+                                    Read Full Guide <i class="fas fa-arrow-right ml-2"></i>
+                                </a>
+                                <div class="flex items-center text-sm text-primary-gray-500">
+                                    <i class="fas fa-eye mr-1"></i>
+                                    12,450 views
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Side Articles -->
+                    <div class="space-y-6">
+                        <!-- Side Article 1 -->
+                        <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-shadow duration-300">
+                            <div class="h-40 bg-gradient-to-br from-primary-blue to-blue-600 flex items-center justify-center">
+                                <i class="fas fa-calendar-week text-white text-3xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <span class="inline-block px-3 py-1 bg-primary-blue/10 text-primary-blue text-sm font-medium rounded-full mb-3">Meal Prep</span>
+                                <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                    <a href="/guides/high-protein-meal-prep/" class="hover:text-primary-blue transition-colors duration-200">
+                                        High-Protein Meal Prep for Beginners
+                                    </a>
+                                </h3>
+                                <p class="text-primary-gray-600 mb-4 text-sm">
+                                    Master the art of protein-packed meal prepping with our step-by-step guide.
+                                </p>
+                                <a href="/guides/high-protein-meal-prep/" class="text-primary-blue font-semibold text-sm hover:text-blue-700 transition-colors duration-200">
+                                    Read Guide <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </article>
+                        
+                        <!-- Side Article 2 -->
+                        <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-shadow duration-300">
+                            <div class="h-40 bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-white text-3xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <span class="inline-block px-3 py-1 bg-green-500/10 text-green-600 text-sm font-medium rounded-full mb-3">Budget</span>
+                                <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                    <a href="/guides/cheap-protein-college/" class="hover:text-green-600 transition-colors duration-200">
+                                        Cheap Protein for College Students
+                                    </a>
+                                </h3>
+                                <p class="text-primary-gray-600 mb-4 text-sm">
+                                    Budget-friendly protein sources perfect for students on a tight budget.
+                                </p>
+                                <a href="/guides/cheap-protein-college/" class="text-green-600 font-semibold text-sm hover:text-green-700 transition-colors duration-200">
+                                    Save Money <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Guides Grid -->
+        <section class="py-16 lg:py-24 bg-primary-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-primary-gray-900 mb-4">
+                        All Nutrition Guides
+                    </h2>
+                    <p class="text-xl text-primary-gray-600 max-w-2xl mx-auto">
+                        Browse our complete library of nutrition guides and tips
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Guide Cards -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
+                            <i class="fas fa-fire text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 bg-orange-500/10 text-orange-600 text-sm font-medium rounded-full">Fat Loss</span>
+                                <span class="text-xs text-primary-gray-500">8 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                <a href="/guides/protein-fat-loss/" class="hover:text-orange-600 transition-colors duration-200">
+                                    Protein for Fat Loss: Complete Guide
+                                </a>
+                            </h3>
+                            <p class="text-primary-gray-600 mb-4 text-sm">
+                                How to use protein strategically to accelerate fat loss while preserving muscle mass.
+                            </p>
+                            <a href="/guides/protein-fat-loss/" class="text-orange-600 font-semibold text-sm hover:text-orange-700 transition-colors duration-200">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                            <i class="fas fa-muscle text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 bg-purple-500/10 text-purple-600 text-sm font-medium rounded-full">Muscle Building</span>
+                                <span class="text-xs text-primary-gray-500">12 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                <a href="/guides/protein-muscle-building/" class="hover:text-purple-600 transition-colors duration-200">
+                                    Maximizing Muscle Growth with Protein
+                                </a>
+                            </h3>
+                            <p class="text-primary-gray-600 mb-4 text-sm">
+                                Science-backed strategies for optimal protein timing and amounts for muscle growth.
+                            </p>
+                            <a href="/guides/protein-muscle-building/" class="text-purple-600 font-semibold text-sm hover:text-purple-700 transition-colors duration-200">
+                                Build Muscle <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 bg-teal-500/10 text-teal-600 text-sm font-medium rounded-full">Plant-Based</span>
+                                <span class="text-xs text-primary-gray-500">10 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                <a href="/guides/plant-based-protein/" class="hover:text-teal-600 transition-colors duration-200">
+                                    Complete Plant-Based Protein Guide
+                                </a>
+                            </h3>
+                            <p class="text-primary-gray-600 mb-4 text-sm">
+                                Everything you need to know about getting complete protein from plant sources.
+                            </p>
+                            <a href="/guides/plant-based-protein/" class="text-teal-600 font-semibold text-sm hover:text-teal-700 transition-colors duration-200">
+                                Go Plant-Based <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+                            <i class="fas fa-flask text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 bg-indigo-500/10 text-indigo-600 text-sm font-medium rounded-full">Supplements</span>
+                                <span class="text-xs text-primary-gray-500">7 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                <a href="/guides/protein-supplements/" class="hover:text-indigo-600 transition-colors duration-200">
+                                    Protein Supplements: Worth It?
+                                </a>
+                            </h3>
+                            <p class="text-primary-gray-600 mb-4 text-sm">
+                                When to use protein supplements and how to choose the right one for your goals.
+                            </p>
+                            <a href="/guides/protein-supplements/" class="text-indigo-600 font-semibold text-sm hover:text-indigo-700 transition-colors duration-200">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center">
+                            <i class="fas fa-female text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 bg-pink-500/10 text-pink-600 text-sm font-medium rounded-full">Women's Health</span>
+                                <span class="text-xs text-primary-gray-500">9 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                <a href="/guides/protein-women/" class="hover:text-pink-600 transition-colors duration-200">
+                                    Protein Needs for Active Women
+                                </a>
+                            </h3>
+                            <p class="text-primary-gray-600 mb-4 text-sm">
+                                Special considerations for protein intake in active women and female athletes.
+                            </p>
+                            <a href="/guides/protein-women/" class="text-pink-600 font-semibold text-sm hover:text-pink-700 transition-colors duration-200">
+                                Read Guide <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-soft border border-primary-gray-200 hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-br from-yellow-500 to-yellow-600 flex items-center justify-center">
+                            <i class="fas fa-clock text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 bg-yellow-500/10 text-yellow-600 text-sm font-medium rounded-full">Timing</span>
+                                <span class="text-xs text-primary-gray-500">6 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary-gray-900 mb-3">
+                                <a href="/guides/protein-timing/" class="hover:text-yellow-600 transition-colors duration-200">
+                                    Protein Timing: Does It Matter?
+                                </a>
+                            </h3>
+                            <p class="text-primary-gray-600 mb-4 text-sm">
+                                The truth about protein timing and the anabolic window based on current research.
+                            </p>
+                            <a href="/guides/protein-timing/" class="text-yellow-600 font-semibold text-sm hover:text-yellow-700 transition-colors duration-200">
+                                Learn Timing <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter CTA -->
+        <section class="py-16 lg:py-24 bg-primary-blue">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-strong">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-primary-gray-900 mb-4">
+                        Get Weekly Nutrition Tips
+                    </h2>
+                    <p class="text-xl text-primary-gray-600 mb-8 max-w-2xl mx-auto">
+                        Join 50,000+ readers who get our best nutrition guides, recipes, and tips delivered to their inbox every week.
+                    </p>
+                    
+                    <form class="max-w-md mx-auto">
+                        <div class="flex gap-4">
+                            <input 
+                                type="email" 
+                                placeholder="Enter your email address" 
+                                required
+                                class="flex-1 px-4 py-3 border border-primary-gray-200 rounded-xl focus:ring-2 focus:ring-primary-red focus:border-transparent transition-all duration-200"
+                            >
+                            <button 
+                                type="submit"
+                                class="px-6 py-3 bg-primary-red text-white font-semibold rounded-xl hover:bg-red-700 transition-colors duration-200"
+                            >
+                                Subscribe
+                            </button>
+                        </div>
+                        <p class="text-sm text-primary-gray-500 mt-4">
+                            No spam, unsubscribe anytime. We respect your privacy.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-red to-primary-blue rounded-xl flex items-center justify-center">
+                            <i class="fas fa-dumbbell text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">ProteinPackedPlate</span>
+                    </div>
+                    <p class="text-primary-gray-300 mb-6 max-w-md">
+                        Transform your nutrition with AI-powered meal planning, protein calculations, and high-protein recipes tailored to your fitness goals.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/recipes/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Recipes</a></li>
+                        <li><a href="/meal-prep/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Meal Prep</a></li>
+                        <li><a href="/tools/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">AI Tools</a></li>
+                        <li><a href="/guides/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Guides</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/contact/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Contact</a></li>
+                        <li><a href="/faq/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">FAQ</a></li>
+                        <li><a href="/privacy/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Privacy Policy</a></li>
+                        <li><a href="/terms/" class="text-primary-gray-300 hover:text-white transition-colors duration-200">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-primary-gray-800 mt-12 pt-8 text-center">
+                <p class="text-primary-gray-300">
+                    © 2024 ProteinPackedPlate. All rights reserved. Made with ❤️ for fitness enthusiasts.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>
